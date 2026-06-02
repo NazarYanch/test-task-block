@@ -28,7 +28,7 @@ const defaultState: OnboardingState = {
   unit: 'lbs',
 }
 
-function isValidState(obj: unknown): obj is OnboardingState {
+const isValidState = (obj: unknown): obj is OnboardingState => {
   if (!obj || typeof obj !== 'object') return false
   const s = obj as Record<string, unknown>
   return (
@@ -41,7 +41,7 @@ function isValidState(obj: unknown): obj is OnboardingState {
 
 const OnboardingContext = createContext<OnboardingContextValue | null>(null)
 
-export function OnboardingProvider({ children }: { children: React.ReactNode }) {
+export const OnboardingProvider = ({ children }: { children: React.ReactNode }) => {
   const [state, setState] = useState<OnboardingState>(defaultState)
   const [isMounted, setIsMounted] = useState(false)
 
@@ -91,7 +91,7 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
   )
 }
 
-export function useOnboarding() {
+export const useOnboarding = () => {
   const ctx = useContext(OnboardingContext)
   if (!ctx) throw new Error('useOnboarding must be used within OnboardingProvider')
   return ctx
