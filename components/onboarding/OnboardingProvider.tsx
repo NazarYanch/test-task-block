@@ -28,21 +28,40 @@ const defaultState: OnboardingState = {
   unit: 'lbs',
 }
 
+function isValidState(obj: unknown): obj is OnboardingState {
+  if (!obj || typeof obj !== 'object') return false
+  const s = obj as Record<string, unknown>
+  return (
+    (s.step === 1 || s.step === 2 || s.step === 3) &&
+    (s.selectedWish === null || typeof s.selectedWish === 'string') &&
+    typeof s.weight === 'string' &&
+    (s.unit === 'lbs' || s.unit === 'kg')
+  )
+}
+
 const OnboardingContext = createContext<OnboardingContextValue | null>(null)
 
 export function OnboardingProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<OnboardingState>(defaultState)
+  const [isMounted, setIsMounted] = useState(false)
 
   useEffect(() => {
     try {
       const stored = localStorage.getItem(STORAGE_KEY)
-      if (stored) setState(JSON.parse(stored))
-    } catch {}
+      if (stored) {
+        const parsed = JSON.parse(stored)
+        if (isValidState(parsed)) setState(parsed)
+      }
+    } catch (e) {
+      console.warn('Failed to restore onboarding state from localStorage:', e)
+    }
+    setIsMounted(true)
   }, [])
 
   useEffect(() => {
+    if (!isMounted) return
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
-  }, [state])
+  }, [state, isMounted])
 
   const setSelectedWish = (wish: string) =>
     setState(s => ({ ...s, selectedWish: wish }))
@@ -60,6 +79,8 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
     localStorage.removeItem(STORAGE_KEY)
     setState(defaultState)
   }
+
+  if (!isMounted) return null
 
   return (
     <OnboardingContext.Provider
