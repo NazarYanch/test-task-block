@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__context7__resolve-library-id",
+      "mcp__context7__query-docs",
+      "Bash(claude mcp *)",
+      "Bash(npx create-next-app@latest . --typescript --tailwind --eslint --app --no-src-dir --no-import-alias --yes)",
+      "Read(//c/Users/Home/Desktop/work/**)",
+      "Bash(npx create-next-app@latest test-task-temp --typescript --tailwind --eslint --app --no-src-dir --no-import-alias --yes)",
+      "Bash(cp -r \"C:/Users/Home/Desktop/work/test-task-temp/app\" \"C:/Users/Home/Desktop/work/Test_task/\")",
+      "Bash(cp \"C:/Users/Home/Desktop/work/test-task-temp/package.json\" \"C:/Users/Home/Desktop/work/Test_task/\")",
+      "Bash(cp \"C:/Users/Home/Desktop/work/test-task-temp/package-lock.json\" \"C:/Users/Home/Desktop/work/Test_task/\")",
+      "Bash(cp \"C:/Users/Home/Desktop/work/test-task-temp/tsconfig.json\" \"C:/Users/Home/Desktop/work/Test_task/\")",
+      "Bash(cp \"C:/Users/Home/Desktop/work/test-task-temp/next.config.ts\" \"C:/Users/Home/Desktop/work/Test_task/\")",
+      "Bash(npm install *)",
+      "Bash(npm list *)",
+      "Bash(npm run *)",
+      "mcp__figma__get_design_context",
+      "mcp__figma__get_screenshot",
+      "mcp__figma__whoami",
+      "mcp__figma__get_metadata",
+      "Bash(git init *)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
+    ]
+  }
+}
