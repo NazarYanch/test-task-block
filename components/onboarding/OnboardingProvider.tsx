@@ -2,10 +2,16 @@
 
 import { createContext, useContext, useEffect, useState } from 'react'
 
+export enum Step {
+  WISH = 1,
+  WEIGHT = 2,
+  LOADING = 3,
+}
+
 type Unit = 'lbs' | 'kg'
 
 type OnboardingState = {
-  step: 1 | 2 | 3
+  step: Step
   selectedWish: string | null
   weight: string
   unit: Unit
@@ -15,14 +21,14 @@ type OnboardingContextValue = OnboardingState & {
   setSelectedWish: (wish: string) => void
   setWeight: (weight: string) => void
   setUnit: (unit: Unit) => void
-  goTo: (step: 1 | 2 | 3) => void
+  goTo: (step: Step) => void
   reset: () => void
 }
 
 const STORAGE_KEY = 'onboarding'
 
 const defaultState: OnboardingState = {
-  step: 1,
+  step: Step.WISH,
   selectedWish: null,
   weight: '',
   unit: 'lbs',
@@ -32,7 +38,7 @@ const isValidState = (obj: unknown): obj is OnboardingState => {
   if (!obj || typeof obj !== 'object') return false
   const s = obj as Record<string, unknown>
   return (
-    (s.step === 1 || s.step === 2 || s.step === 3) &&
+    (s.step === Step.WISH || s.step === Step.WEIGHT || s.step === Step.LOADING) &&
     (s.selectedWish === null || typeof s.selectedWish === 'string') &&
     typeof s.weight === 'string' &&
     (s.unit === 'lbs' || s.unit === 'kg')
@@ -72,7 +78,7 @@ export const OnboardingProvider = ({ children }: { children: React.ReactNode }) 
   const setUnit = (unit: Unit) =>
     setState(s => ({ ...s, unit }))
 
-  const goTo = (step: 1 | 2 | 3) =>
+  const goTo = (step: Step) =>
     setState(s => ({ ...s, step }))
 
   const reset = () => {

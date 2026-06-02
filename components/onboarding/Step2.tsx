@@ -1,7 +1,9 @@
 'use client'
 
 import { ContinueButton } from './ContinueButton'
-import { useOnboarding } from './OnboardingProvider'
+import { Step, useOnboarding } from './OnboardingProvider'
+
+const LBS_PER_KG = 2.205
 
 const RANGES = {
   lbs: { min: 22, max: 485 },
@@ -28,8 +30,8 @@ export const Step2 = () => {
       if (!isNaN(num)) {
         const converted =
           newUnit === 'kg'
-            ? Math.round(num / 2.205)
-            : Math.round(num * 2.205)
+            ? Math.round(num / LBS_PER_KG)
+            : Math.round(num * LBS_PER_KG)
         setWeight(String(converted))
       }
     }
@@ -89,7 +91,7 @@ export const Step2 = () => {
       </div>
 
       <div className="mt-auto flex justify-center pt-8">
-        <ContinueButton disabled={!valid} onClick={() => goTo(3)} />
+        <ContinueButton disabled={!valid} onClick={() => goTo(Step.LOADING)} />
       </div>
     </div>
   )

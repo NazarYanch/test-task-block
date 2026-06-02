@@ -1,7 +1,7 @@
 'use client'
 
 import { ContinueButton } from './ContinueButton'
-import { useOnboarding } from './OnboardingProvider'
+import { Step, useOnboarding } from './OnboardingProvider'
 import { WishCard } from './WishCard'
 
 const WISHES = [
@@ -34,7 +34,7 @@ export const Step1 = () => {
         </div>
       </div>
       <div className="mt-auto flex justify-center pt-8">
-        <ContinueButton disabled={selectedWish === null} onClick={() => goTo(2)} />
+        <ContinueButton disabled={selectedWish === null} onClick={() => goTo(Step.WEIGHT)} />
       </div>
     </div>
   )

@@ -40,6 +40,10 @@ body {
   animation: fade-in 0.3s ease-out;
 }
 
+button:not(:disabled) {
+  cursor: pointer;
+}
+
 input[type='number']::-webkit-outer-spin-button,
 input[type='number']::-webkit-inner-spin-button {
   -webkit-appearance: none;
